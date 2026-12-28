@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <!-- 편집 가이드 [HTML에서 수정] 화면에 보이는 영문/한글 제목, 버튼 문구, 교통 안내 및 페이지 순서. [config.js에서
+    수정] 이름, 예식 날짜·시간, 장소·주소, 사진, 계좌, 셔틀 정보, 인사말. id와 data-*는 script.js가 값을 찾아 적용하는
+    연결 이름이므로 그대로 두세요. class는 style.css와 연결됩니다. [수정] AOS 효과는 data-aos="fade-up" 등으로
+    선택하세요. data-aos-duration="800", data-aos-delay="100", data-aos-offset="40" 등으로
+    요소별 설정을 바꿀 수 있습니다. data-aos 속성을 지우면 해당 요소의 애니메이션이 제거됩니다. 전체 기본값은 script.js의
+    AOS_SETTINGS 참고. 태그를 옮길 때는 여는 태그와 닫는 태그를 함께 옮기세요. -->
+    <head>
+        <meta charset="utf-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <!-- [수정] 모바일 브라우저 상단 색상과 검색·공유 설명. -->
+        <meta name="theme-color" content="#f3eee5">
+        <meta name="description" content="유석현과 송지은의 결혼식에 초대합니다.">
+        <!-- [수정] 카카오톡 링크 미리보기: 아래 제목/설명/이미지를 직접 변경하세요.
+             예시 URL의 YOUR-ID, YOUR-REPO를 실제 공개 HTTPS 주소로 바꿔주세요.
+             og:image는 인터넷에서 접근 가능한 전체 이미지 URL이어야 합니다.
+             카카오톡은 HTML에 작성된 OG 태그를 읽으므로 config.js에서 바꾸는 방식이 아닙니다. -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="ko_KR">
+        <meta property="og:title" content="유석현 ♥ 송지은, 결혼합니다">
+        <meta property="og:description" content="2027년 4월 17일 토요일 오후 12시 10분 · 수원 파티웨딩유">
+        <meta property="og:url" content="https://YOUR-ID.github.io/YOUR-REPO/">
+        <meta property="og:image" content="https://YOUR-ID.github.io/YOUR-REPO/images/img_01.JPG">
+        <meta property="og:image:alt" content="석현과 지은의 웨딩 사진">
+        <!-- 문서 제목은 config.js 이름을 읽어 script.js에서 자동으로 바꿉니다. -->
+        <title>Seokhyun &amp; Jieun — Our Wedding</title>
+        <!-- [AOS] 플러그인 2.3.4 스타일. CDN 버전은 JS 파일과 같아야 합니다. -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+        <!-- [수정] 서체: 온라인 서체가 없으면 기기의 기본 명조/필기체로 표시됩니다. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossorigin="crossorigin">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Serif+KR:wght@400;500;600&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <!-- 이름, 날짜, 장소, 사진, 계좌번호는 config.js에서 수정하세요. -->
+        <script defer="defer" src="config.js"></script>
+        <!-- [기능] 입장 연출은 AOS와 별도로 실행하여 CDN 지연에 의존하지 않습니다. -->
+        <script defer="defer" src="entrance.js"></script>
+        <!-- [AOS] 외부 라이브러리: script.js보다 먼저 불러옵니다. -->
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+        <script defer="defer" src="script.js"></script>
+    </head>
+    <body>
+        <!-- [수정] 첫 입장: 양쪽 빈티지 도어. 색상/장식은 style.css 하단, 시간/재생은 config.js entrance. -->
+        <div id="entrance" class="entrance" hidden aria-label="청첩장 입장 연출">
+            <div class="entrance-door entrance-door-left" aria-hidden="true">
+                <div class="entrance-door-panel"><span class="entrance-initial" id="entranceGroom">S</span><span class="entrance-flourish">❦</span></div>
+                <span class="entrance-handle"></span>
+            </div>
+            <div class="entrance-door entrance-door-right" aria-hidden="true">
+                <div class="entrance-door-panel"><span class="entrance-initial" id="entranceBride">J</span><span class="entrance-flourish">❦</span></div>
+                <span class="entrance-handle"></span>
+            </div>
+            <!-- [수정] 중앙 하단 안내 문구 -->
+            <div class="entrance-caption" aria-hidden="true">
+                <span>Our Wedding Day</span>
+                <small id="entranceDate">2027.04.17</small>
+            </div>
+            <button id="entranceSkip" class="entrance-skip" type="button">건너뛰기</button>
+        </div>
+        <main class="invitation" id="top">
+
+            <!-- 01. [수정] 표지: 빈티지 카드, 타원 프레임, 이름 및 예식 정보. 사진은 config.js의 cover에서 변경. 프레임 세부
+            디자인은 style.css .oval-frame. -->
+            <header class="cover">
+                <div class="cover-title" data-aos="fade" data-aos-offset="0">
+                    <p class="script-heading cover-kicker">Our Wedding Day</p>
+                    <div class="oval-frame">
+
+                        <div class="oval-photo photo-slot" data-photo="cover">
+                            <img id="coverImage" src="images/portrait.webp" alt="웨딩 사진" fetchpriority="high">
+                            <span class="photo-placeholder">Wedding photo</span>
+                        </div>
+
+                    </div>
+                    <!-- [수정] 커플명 위 영문 문구 / 이름은 config.js -->
+                    <!-- <p class="cover-caption">TOGETHER, FOREVER</p> -->
+                    <h1 class="script-heading">
+                        <span data-groom-en="data-groom-en">Seokhyun</span>
+                        <em>&amp;</em>
+                        <span data-bride-en="data-bride-en">Jieun</span></h1>
+                    <div class="cover-ornament" aria-hidden="true">
+                        <span></span>❦<span></span></div>
+                    <p class="cover-korean">
+                        <span data-groom-ko="data-groom-ko">유석현</span>
+                        <em>&amp;</em>
+                        <span data-bride-ko="data-bride-ko">송지은</span></p>
+                    <div class="cover-meta">
+                        <span id="coverDate">APRIL 17, 2027</span><span id="coverTime">SAT · 12:10 PM</span></div>
+                    <p class="cover-venue" data-venue-name="data-venue-name">파티웨딩유</p>
+                    <!-- [수정] 안내 문구 -->
+                    <p class="cover-welcome">저희의 소중한 날에 초대합니다.</p>
+                </div>
+            </header>
+
+            <!-- 02. [수정] 첫 번째 전면 사진: config.js photos.feature / 문구는 아래 HTML -->
+            <figure class="feature-photo photo-slot" data-photo="feature" data-aos="fade">
+                <img src="images/cover.webp" alt="웨딩 사진" loading="lazy">
+                <span class="photo-placeholder">Wedding photo</span>
+                <figcaption>
+                    <span>Every moment with you</span>
+                    <small id="coverPhotoDate">2027.04.17</small>
+                </figcaption>
+            </figure>
+
+            <!-- 03. 초대의 글: 개별 문장과 이름은 config.js에서 수정 -->
+            <section class="section intro" id="intro">
+                <div data-aos="fade-up">
+                    <!-- <div class="flourish" aria-hidden="true">❧ &nbsp; ♡ &nbsp; ☙</div> -->
+                    <h2 class="script-heading">Dear our loved ones</h2>
+                    <!-- <p class="section-korean">소중한 분들을 초대합니다</p> -->
+                    <div class="invite-copy" id="greeting">
+                      함께한 시간만큼 서로를 아끼며 <br>
+                      앞으로의 시간도 함께하려 합니다. <br>
+                      소중한 걸음으로 함께해 주시면 감사하겠습니다
+                    </div>
+                    <div class="couple-names">
+                        <div>
+                            <small>신랑</small>
+                            <strong data-groom-ko="data-groom-ko">유석현</strong>
+                        </div>
+                        <span aria-hidden="true">♡</span>
+                        <div>
+                            <small>신부</small>
+                            <strong data-bride-ko="data-bride-ko">송지은</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 05. [수정] 봉투 속 소중한 사진: config.js photos.envelope / 문구는 아래 HTML -->
+            <!-- <section class="section envelope-section">
+                <div data-aos="fade-up">
+                    <div class="envelope">
+                        <div class="envelope-back"></div>
+                        <div class="envelope-card">
+                            <p class="script-heading">Forever, with you</p>
+                            <div class="photo-slot envelope-photo" data-photo="envelope"><img loading="lazy" alt="">
+                                <span class="photo-placeholder">Photo</span></div>
+                        </div>
+                        <div class="envelope-front"></div>
+                        <div class="wax-seal" aria-hidden="true">♡</div>
+                    </div>
+                    <p class="envelope-caption">우리의 앞으로의 모든 날들에.</p>
+                </div>
+            </section> -->
+
+            <!-- 06. 갤러리: config.js의 gallery 배열에 사진을 원하는 만큼 추가하세요. 9장씩 자동 페이징됩니다. -->
+            <section class="gallery-section" id="gallery">
+                <!-- [수정] 갤러리의 영문 제목/안내 문구. 사진 자체는 config.js gallery에서 변경. -->
+                <div class="section-heading" data-aos="fade-up">
+                    <h2 class="script-heading">Our Moments</h2>
+                    <p class="section-korean">함께한 순간들</p>
+                </div>
+                <!-- 썸네일은 자동 생성됩니다. 열 개수·사진 비율·폭은 CSS .gallery-grid/.gallery-item에서 수정. -->
+                <div class="gallery-grid" id="galleryGrid" tabindex="-1" role="group" aria-label="웨딩 사진 썸네일"></div>
+                <!-- [수정] 페이지 이동 버튼 기호. 페이지 번호 및 표시 여부는 script.js에서 자동 계산합니다. -->
+                <nav class="gallery-pagination" id="galleryPagination" aria-label="갤러리 페이지" hidden="hidden">
+                    <button type="button" id="galleryPrev" aria-label="이전 갤러리 페이지">‹</button>
+                    <div class="gallery-page-numbers" id="galleryPageNumbers"></div>
+                    <button type="button" id="galleryNext" aria-label="다음 갤러리 페이지">›</button>
+                    <!-- [수정] 페이지 번호 안내는 화면에서 숨기되 접근성 및 코드 연결은 유지합니다. -->
+                    <p class="gallery-page-status visually-hidden" id="galleryPageStatus" aria-live="polite"></p>
+                </nav>
+                <div class="gallery-foot" data-aos="fade-up">사진을 터치해 확대하거나 좌우로 밀어 넘겨보세요.</div>
+            </section>
+
+            <!-- [선택] 영상: config.js video.src에 유튜브 embed URL 또는 MP4 경로 입력 시 표시 -->
+            <!-- <section class="section video-section" id="weddingClip" hidden="hidden">
+                <div data-aos="fade-up">
+                    <h2 class="script-heading">Wedding Clip</h2>
+                    <p class="section-korean">우리의 이야기</p>
+                    <div id="videoFrame" class="video-frame"></div>
+                </div>
+            </section> -->
+
+            <!-- 07. 날짜 / 달력 / D-day. config.js의 event.date, event.time으로 자동 생성. -->
+            <section class="section date-section" id="date">
+                <div data-aos="fade-up">
+                    <!-- [수정] 달력 영역 작은 제목. 날짜·요일·시간은 config.js에서 변경. -->
+                    <!-- <div class="flourish" aria-hidden="true">❧ &nbsp; ♡ &nbsp; ☙</div> -->
+                    <p class="script-heading">Save the Date</p>
+                    <h2 class="date-title" id="dateTitle">April 17, 2027</h2>
+                    <p class="sub" id="eventDateText">2027년 4월 17일 토요일 오후 12시 10분</p>
+                </div>
+                <div class="cal-wrap" data-aos="fade-up">
+                    <div class="cal-header">
+                        <span id="calMonth">APRIL</span><span id="calYear">2027</span></div>
+                    <table class="calendar" id="calendar" aria-label="예식일 달력">
+                        <!-- [수정] 달력 요일 표시 (예: S M T W T F S → 일 월 화 수 목 금 토). -->
+                        <thead>
+                            <tr>
+                                <th scope="col">S</th>
+                                <th scope="col">M</th>
+                                <th scope="col">T</th>
+                                <th scope="col">W</th>
+                                <th scope="col">T</th>
+                                <th scope="col">F</th>
+                                <th scope="col">S</th>
+                            </tr>
+                        </thead>
+                        <!-- 날짜와 강조 표시는 script.js에서 자동 생성되므로 직접 입력하지 않아도 됩니다. -->
+                        <tbody id="calendarBody"></tbody>
+                    </table>
+                </div>
+                <!-- D-day 문구는 script.js의 updateCountdown에서 수정. 숫자는 예식일 기준 자동 갱신. -->
+                <div class="countdown" data-aos="fade-up">
+                    <span id="countText">우리의 결혼식까지</span>
+                    <strong id="days">—</strong>
+                    <span class="count-label" id="countLabel">DAYS TO GO</span></div>
+                <!-- [수정] 캘린더 저장 버튼 문구. 날짜와 장소는 config.js 연동. -->
+                <button
+                    class="outline-button"
+                    data-aos="fade-up"
+                    id="calendarSave"
+                    type="button">캘린더에 저장하기</button>
+            </section>
+
+            <!-- 05. 오시는 길. 지도와 주소는 config.js의 event에 입력한 값으로 자동 설정됩니다. -->
+            <section class="section location-section" id="location">
+                <div data-aos="fade-up">
+                    <!-- [수정] 위치 영역 제목. 장소/주소/홀/전화는 config.js event에서 수정. -->
+                    <h2 class="script-heading">Location</h2>
+                    <p class="section-korean">오시는 길</p>
+                    <p class="location-name" id="venueName">파티웨딩유</p>
+                    <p class="sub address-text" id="venueAddress">경기도 수원시 권선구 세화로 218</p>
+                    <p class="sub" id="venueRoom" hidden="hidden"></p>
+                    <a id="venuePhone" class="venue-phone" href="tel:0312971000">031-297-1000</a>
+                </div>
+
+                <!-- 실제 지도 iframe: Google 지도를 웹페이지 가운데 표시합니다. 인터넷 연결이 필요하며, 아래 네이버/카카오 링크는 별도로
+                동작합니다. -->
+                <div class="map-panel" data-aos="fade-up">
+                    <iframe
+                        id="venueMap"
+                        title="파티웨딩유 지도"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen="allowfullscreen"></iframe>
+                    <a
+                        id="googleMap"
+                        class="map-large"
+                        href="https://maps.google.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">지도 크게 보기</a>
+                </div>
+                <!-- [수정] 지도 앱 버튼 이름과 주소 복사 버튼 문구. 링크 주소는 script.js에서 자동 설정. -->
+                <div class="map-buttons" data-aos="fade-up">
+                    <a
+                        id="naverMap"
+                        href="https://map.naver.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">네이버 지도</a>
+                    <a
+                        id="kakaoMap"
+                        href="https://map.kakao.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">카카오맵</a>
+                    <button id="copyAddress" type="button">주소 복사</button>
+                </div>
+
+                <!-- 06. 교통 안내: 파티웨딩유 공식 홈페이지의 Location 기준입니다. 셔틀버스 안내를 가장 위에 배치했습니다. 안내 문구는 이
+                영역에서 직접 수정하세요. -->
+                <div class="transport">
+                    <!-- [수정] 중요 셔틀 안내 제목은 아래 HTML에서, 운영시간·간격·장소·안내문은 config.js의 shuttle에서 수정. 이 예식의
+                    확정 안내는 11:10~14:10, 10~15분 간격입니다. 디자인은 CSS .shuttle-highlight 등 참고. -->
+                    <div class="shuttle-highlight" data-aos="fade-up">
+                        <div class="shuttle-heading">
+                            <h3>셔틀버스 안내</h3>
+                            <span class="shuttle-frequency" id="shuttleInterval">10~15분 간격 운행</span>
+                        </div>
+                        <p class="shuttle-hours">
+                            <span>운행시간</span>
+                            <strong id="shuttleHours">11:10 ~ 14:10</strong>
+                        </p>
+                        <p class="shuttle-stop" id="shuttlePickup">수원역 지하상가 13번 출구</p>
+                        <p class="shuttle-sub" id="shuttlePickupDetail">공항 리무진버스 정류장에서 탑승</p>
+                        <p class="shuttle-note" id="shuttleNote">오후 12시 10분 예식 당일 기준</p>
+                    </div>
+                    <!-- [수정] 하차역, 도보 이동 안내는 아래 문구를 편집하세요. -->
+                    <div class="transport-group" data-aos="fade-up">
+                        <h3>지하철</h3>
+                        <p>1호선·분당선 수원역에서 하차</p>
+                        <p>
+                            <strong>도보</strong>
+                            | 수원역 4번 출구에서 교통안전공단 방면으로 약 800m 이내</p>
+                    </div>
+                    <!-- [수정] 간선·광역·지선 노선 목록는 아래 문구를 편집하세요. -->
+                    <div class="transport-group" data-aos="fade-up">
+                        <h3>버스</h3>
+                        <p>수원역 정류장에서 하차</p>
+                        <p>
+                            <strong>간선</strong>
+                            | 110, 1004, 4300-1</p>
+                        <p>
+                            <strong>광역</strong>
+                            | 110, 707, 701-1, 909, 1007, 2007, 3000, 7770, 8851, 8401, 8409</p>
+                        <p>
+                            <strong>지선</strong>
+                            | 2-1, 2-2, 5, 5-2, 7-1, 7-2, 7-1A, 9, 9-1, 10, 10-2, 10-5, 11, 11-1, 13, 13-1,
+                            13-4, 13-5, 15-1, 16-2, 32-3, 32-4, 35, 37, 50-2, 60, 66, 66-4, 82-1, 83-1, 88,
+                            88-1, 92, 92-1, 123A, 123D, 150, 151, 301, 310, 400, 400-4, 720-2, 777, 900,
+                            999, 마을6, H120A</p>
+                    </div>
+                    <!-- [수정] 내비게이션 검색어, 주소, 방향별 경로는 아래 문구를 편집하세요. -->
+                    <div class="transport-group" data-aos="fade-up">
+                        <h3>자가용</h3>
+                        <p>
+                            <strong>내비게이션</strong>
+                            | 파티웨딩유 또는 031-297-1000 검색</p>
+                        <p>
+                            <strong>도로명 주소</strong>
+                            | 경기도 수원시 권선구 세화로 218</p>
+                        <p>
+                            <strong>지번 주소</strong>
+                            | 수원시 권선구 서둔동 9-16</p>
+                        <p>
+                            <strong>서울 방면</strong>
+                            | 국도 1호선 또는 영동고속도로 북수원IC·동수원IC에서 국도 1호선으로 이동</p>
+                        <p>
+                            <strong>인천 방면</strong>
+                            | 국도 42호선 이용</p>
+                        <p>
+                            <strong>기타 지역</strong>
+                            | 경부고속도로 수원IC에서 국도 42호선 이용</p>
+                    </div>
+                    <!-- [수정] 무료 주차 여부와 수용대수는 아래 문구를 편집하세요. -->
+                    <div class="transport-group" data-aos="fade-up">
+                        <h3>주차 안내</h3>
+                        <p>무료 주차 가능 (동시 약 700대 수용)</p>
+                        <p>현장 주차 안내 직원의 안내에 따라 주차해 주세요.</p>
+                    </div>
+                    <!-- [수정] 안내 출처 문구 및 공식 홈페이지 버튼 이름. URL은 config.js directionsUrl. -->
+                    <p class="transport-note" data-aos="fade">일반 교통 정보는 파티웨딩유 공식 홈페이지 기준이며 셔틀은 예식 당일 안내받은 일정입니다. 운영 상황에 따라 변동될 수 있습니다.
+                        <a
+                            id="officialDirections"
+                            href="https://www.partyweddingyou.co.kr/location/"
+                            target="_blank"
+                            rel="noopener noreferrer">예식장 공식 교통 안내 확인</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- 07. 마음 전하실 곳. config.js의 groom.accounts / bride.accounts에서 은행과 계좌번호 수정. 번호가
+            입력된 경우 복사 버튼이 자동으로 활성화됩니다. -->
+            <section class="section account-section" id="account">
+                <!-- [수정] 마음 전하실 곳 제목과 인사 문구. -->
+                <div data-aos="fade-up">
+                    <!-- <div class="flourish" aria-hidden="true">❧ &nbsp; ♡ &nbsp; ☙</div> -->
+                    <h2 class="script-heading">With Love</h2>
+                    <h3 class="section-korean">마음 전하실 곳</h3>
+                    <p class="sub">축하해 주시는 따뜻한 마음에 감사드립니다.</p>
+                </div>
+                <!-- [수정] 신랑 측/신부 측 펼침 제목. 계좌와 복사 버튼은 script.js가 config.js에서 생성. -->
+                <div class="accounts" data-aos="fade-up">
+                    <details>
+                        <summary>신랑 측 계좌번호
+                            <span aria-hidden="true">+</span></summary>
+                        <div class="account-list" id="groomAccounts"></div>
+                    </details>
+                    <details>
+                        <summary>신부 측 계좌번호
+                            <span aria-hidden="true">+</span></summary>
+                        <div class="account-list" id="brideAccounts"></div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- 08. 방명록: config.js guestbook에서 Google Forms 연동 / 이 기기 전용 샘플 / 숨김 선택. -->
+            <section class="section guestbook-section" id="guestbook">
+                <!-- [수정] 방명록 제목과 안내 문구. -->
+                <div data-aos="fade-up">
+                    <h2 class="script-heading">Guestbook</h2>
+                    <p class="sub">두 사람에게 따뜻한 축하를 남겨주세요.</p>
+                </div>
+                <!-- [수정] maxlength는 최대 글자 수, placeholder는 입력 전 안내, rows는 입력칸 높이. required는 필수
+                입력. -->
+                <form id="guestForm" class="guest-form" data-aos="fade-up">
+                    <label for="guestName">이름</label><input
+                        id="guestName"
+                        maxlength="30"
+                        required="required"
+                        placeholder="성함을 입력해 주세요">
+                    <label for="guestNote">축하 메시지</label>
+                    <textarea
+                        id="guestNote"
+                        maxlength="300"
+                        required="required"
+                        rows="4"
+                        placeholder="축하의 마음을 전해 주세요"></textarea>
+                    <button type="submit" class="filled-button">축하 메시지 남기기</button>
+                    <p class="demo-note">샘플 방명록: 이 기기에만 저장됩니다.</p>
+                </form>
+                <div id="guestEntries" aria-live="polite" class="guest-list"></div>
+                <!-- [수정] 구글폼 모드 안내 및 연결 버튼. 폼 링크는 config.js guestbook.formUrl에서 변경. -->
+                <div class="guest-form-remote" id="guestbookRemote" hidden>
+                    <p class="sub" id="guestbookRemoteStatus">방명록을 준비 중입니다.</p>
+                    <iframe id="guestbookEmbed" title="축하 메시지 남기기" loading="lazy" hidden></iframe>
+                    <a id="guestbookLink" class="filled-button guestbook-link" target="_blank" rel="noopener noreferrer" hidden>축하 메시지 남기기 ↗</a>
+                </div>
+            </section>
+
+            <!-- 10. [수정] 감사 사진과 마지막 문구: config.js photos.closing에서 사진 변경 -->
+            <figure
+                class="closing-photo feature-photo photo-slot"
+                data-photo="closing"
+                data-aos="fade">
+                <img loading="lazy" alt="">
+                <span class="photo-placeholder">Wedding photo</span>
+                <figcaption>
+                    <span>With all our love</span>
+                    <small>함께해 주시는 모든 분께 진심으로 감사드립니다.</small>
+                </figcaption>
+            </figure>
+            <!-- 11. [수정] 공유 버튼 및 마지막 감사 표시 -->
+            <footer class="footer">
+                <div class="footer-inner" data-aos="fade-up">
+                    <h2 class="script-heading">
+                        <span data-groom-en="data-groom-en">Seokhyun</span>
+                        <em>&amp;</em>
+                        <span data-bride-en="data-bride-en">Jieun</span></h2>
+                    <button id="share" class="filled-button" type="button">청첩장 공유하기</button>
+                    <button id="copyLink" class="outline-button" type="button">청첩장 주소 복사하기</button>
+                    <a class="back-top" href="#top">처음으로</a>
+                </div>
+                <small id="footerDate">17 APRIL 2027 · OUR WEDDING</small>
+            </footer>
+        </main>
+
+        <!-- 사진 확대 팝업: [수정] 닫기/이전·다음 버튼 기호와 aria-label. 이미지와 번호는 script.js에서 변경. -->
+        <dialog id="lightbox" class="lightbox" aria-label="웨딩 사진 확대">
+            <button id="closePhoto" class="close-photo" type="button" aria-label="닫기">×</button>
+            <button id="prevPhoto" class="photo-nav prev" type="button" aria-label="이전 사진">‹</button>
+            <img id="fullPhoto" alt="웨딩 앨범 사진">
+            <button id="nextPhoto" class="photo-nav next" type="button" aria-label="다음 사진">›</button>
+            <p id="photoIndex"></p>
+        </dialog>
+        <div id="toast" role="status" aria-live="polite"></div>
+        <noscript>사진 갤러리, 지도 및 복사 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript>
+    </body>
+</html>

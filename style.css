@@ -1,0 +1,1318 @@
+/* ===============================================================
+   빈티지 편지 청첩장 · 한글 편집 가이드
+   [수정] 색·폰트·크기·여백은 이 파일에서 변경하세요.
+   [구조] 위치와 겹침, 기능 관련 선언은 변경할 경우 미리보기 확인.
+   스크롤은 AOS만 사용하며, 첫 입장 도어는 별도 CSS transition을 사용합니다.
+   =============================================================== */
+:root {
+    --paper: #f3efe5;
+    /* [수정] 기본 아이보리 */
+    --paper-light: #faf7ef;
+    /* [수정] 밝은 편지지 */
+    --pink: #d9b5bd;
+    /* [수정] 스크랩북 더스티 핑크 */
+    --pink-light: #ead3d5;
+    /* [수정] 옅은 핑크 */
+    --rose: #8e5c66;
+    /* [수정] 강조 색상 */
+    --ink: #403831;
+    /* [수정] 기본 글씨 */
+    --muted: #776c62;
+    /* [수정] 보조 글씨 */
+    --line: #c6b8a7;
+    /* [수정] 테두리 */
+    --frame: #b9ab94;
+    /* [수정] 앤티크 액자 금빛 베이지 */
+    --white: #fffdf7;
+    /* [수정] 카드 배경 */
+    --page-width: 460px;
+    /* [수정] 청첩장 전체 최대 폭 */
+    --gallery-preview-max-width: 460px; /* [수정] 갤러리 확대 사진 최대 가로 폭 */
+    --gallery-preview-max-height: 640px; /* [수정] 갤러리 확대 사진 최대 세로 높이 */
+    --gallery-width: 354px;
+    /* [수정] 전체 갤러리 폭 */
+    --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+    /* [수정] 영문 명조 */
+    --script: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+    /* [수정] 손글씨 영문 */
+    --korean: "Noto Serif KR", "Batang", "Apple SD Gothic Neo", serif;
+    /* [수정] 한글 명조 */
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    /* [수정] 조작 버튼 글꼴 */
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    /* [수정] 페이지 여백 */
+    background: #e5e1d9;
+    /* [수정] 데스크톱 바깥 배경 */
+    color: var(--ink);
+    font: 16px/1.8 var(--korean);
+    /* [수정] 본문 스타일 */
+    overflow-x: hidden;
+    /* [구조] 가로 스크롤 방지 */
+}
+[hidden] {
+    display: none !important;
+}
+/* [기능] 숨김 상태 유지 */
+button,
+input,
+textarea {
+    font: inherit;
+}
+/* [수정] 입력 폰트 상속 */
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+button {
+    cursor: pointer;
+}
+button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+a {
+    color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+}
+img {
+    display: block;
+    width: 100%;
+}
+/* [구조] 사진 배치 */
+.invitation {
+    width: 100%;
+    max-width: var(--page-width);
+    min-height: 100vh;
+    margin: 0 auto;
+    /* [수정] 페이지 폭/여백 */
+    overflow: hidden;
+    /* [구조] 콜라주 및 AOS가 가로로 넘치지 않도록 */
+    background: var(--paper);
+    box-shadow: 0 8px 50px #62544822;
+    /* [수정] 페이지 배경/그림자 */
+}
+/* [수정] 공통 섹션 제목, 편지지 질감, 여백 */
+.cover,
+.date-section,
+.envelope-section,
+.footer,
+.gallery-section,
+.intro {
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 25% 15%, #ffffff70, transparent 45%), radial-gradient(#a28c6e15 .5px, transparent .8px);
+    background-size: auto, 5px 5px;
+}
+.section {
+    padding: 58px 28px;
+    text-align: center;
+}
+/* [수정] 섹션 여백 */
+.script-heading {
+    font: 400 42px/1.18 var(--script);
+    color: var(--ink);
+    margin: 0 0 9px;
+}
+/* [수정] 손글씨 제목 크기 */
+.section-korean {
+    margin: 0 0 25px;
+    font: 500 14px/1.7 var(--korean);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+/* [수정] 한글 소제목 */
+.display {
+    font: 500 30px/1.3 var(--serif);
+    margin: 0 0 12px;
+}
+/* [수정] 서브 제목 */
+.sub {
+    margin: 6px 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+/* [수정] 보조 문구 */
+.flourish {
+    font: 24px/1 var(--serif);
+    color: var(--frame);
+    margin-bottom: 16px;
+}
+/* [수정] 꽃 장식 */
+/* 01. 표지 및 타원 액자 */
+.cover {
+    padding: 38px 24px 37px;
+    text-align: center;
+    position: relative;
+}
+/* [수정] 표지 여백 */
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+    /* [구조] 청첩장 테두리 */
+    border: 1px solid #c6b7a485;
+    /* border-radius: 110px 110px 4px 4px / 58px 58px 4px 4px; */
+    border-radius: 20px ;
+    /* [수정] 외곽 테두리 */
+}
+.cover-title {
+    position: relative;
+    z-index: 1;
+}
+.cover-kicker {
+    font-size: clamp(38px, 10vw, 48px);
+    margin: 4px 0 26px;
+    color: #67594b;
+}
+/* [수정] 메인 타이틀 */
+.oval-frame {
+    position: relative;
+    width: min(71%, 248px);
+    aspect-ratio: 3 / 4;
+    margin: 0 auto 21px;
+    /* [수정] 액자 폭과 비율 */
+    padding: 11px;
+    border: 2px solid var(--frame);
+    border-radius: 50%;
+    /* [수정] 프레임 색/두께 */
+    background: linear-gradient(135deg,#fffcf1,#ded5c2 32%,#faf7e9 50%,#c7bda8);
+    box-shadow: 0 0 0 5px #f3efe5, 0 0 0 6px #b9ab948f, 0 3px 14px #74644d21;
+    /* [수정] 겹테두리 */
+}
+.oval-frame::after,
+.oval-frame::before {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border: 1px dashed #b3a28a99;
+    border-radius: 50%;
+    pointer-events: none;
+}
+/* [수정] 점선 장식 */
+.oval-frame::after {
+    inset: 4px;
+    border: 1px solid #fff8e9;
+}
+/* [수정] 안쪽 선 */
+.oval-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #bdb19d;
+}
+/* [수정] 사진 타원 */
+.frame-flower {
+    color: #8f806b;
+    background: var(--paper);
+    font: 34px/1 var(--serif);
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0 4px;
+}
+/* [수정] 장식 크기/색 */
+.frame-top {
+    top: -19px;
+}
+.frame-bottom {
+    bottom: -20px;
+    rotate: 180deg;
+}
+/* [수정] 장식 위치 */
+.cover-caption {
+    margin: 28px 0 7px;
+    font: 600 10px/1.7 var(--sans);
+    letter-spacing: 0.23em;
+    color: var(--muted);
+}
+/* [수정] 작은 영문 */
+.cover h1 {
+    font-size: clamp(36px, 9.5vw, 44px);
+    line-height: 1.24;
+    margin: 0 0 12px;
+    color: #4e4036;
+}
+/* [수정] 커플명 크기 */
+.cover h1 em,
+.cover-korean em,
+.footer h2 em {
+    font-style: normal;
+    color: var(--rose);
+}
+.cover-ornament {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    color: var(--frame);
+    font: 25px/1 var(--serif);
+    margin: 12px auto;
+}
+/* [수정] 구분 장식 */
+.cover-ornament span {
+    width: 38px;
+    height: 1px;
+    background: var(--frame);
+}
+/* [수정] 구분선 길이 */
+.cover-korean {
+    margin: 4px 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+}
+/* [수정] 한글 이름 */
+.cover-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font: 600 15px/1.45 var(--serif);
+    letter-spacing: 0.09em;
+}
+/* [수정] 날짜/시간 */
+.cover-venue {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+/* [수정] 장소 */
+.cover-welcome {
+    margin: 15px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+/* [수정] 안내 */
+/* 공통 사진 템플릿: config.js 사진이 비어 있으면 자리만 표시 */
+.photo-slot {
+    position: relative;
+    overflow: hidden;
+    background: #e4d8c6;
+    /* [수정] 빈 이미지 배경 */
+}
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+/* [수정] 사진 맞춤 및 중심 */
+.photo-placeholder {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    color: #88796b;
+    font: italic 17px var(--serif);
+    letter-spacing: 0.05em;
+    background: radial-gradient(ellipse at top left,#f0e7d7,#dbcbb9);
+}
+/* [수정] 빈 사진 안내 */
+.is-empty .photo-placeholder {
+    display: flex;
+}
+/* [기능] 사진 없이도 프레임 표시 */
+.feature-photo {
+    margin: 0;
+    aspect-ratio: 4 / 4.7;
+    background: #b5b2a2;
+    /* [수정] 전체 폭 사진 비율 */
+}
+.feature-photo figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 36px 22px 21px;
+    text-align: center;
+    /* [수정] 사진 문구 위치 */
+    color: #fffdf5;
+    background: linear-gradient(transparent,#17150f88);
+    /* [수정] 사진 하단 가독성 */
+}
+.feature-photo figcaption span {
+    display: block;
+    font: 34px/1.25 var(--script);
+}
+/* [수정] 사진 영문 문구 */
+.feature-photo figcaption small {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin-top: 5px;
+}
+/* [수정] 사진 보조 문구 */
+.intro {
+    padding-top: 55px;
+    padding-bottom: 54px;
+}
+
+/* [수정] 초대 글 여백 */
+.invite-copy {
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 2.04;
+    margin: 26px 0 30px;
+    word-break: keep-all;
+}
+/* [수정] 인사말 */
+.couple-names {
+    display: flex;
+    gap: 19px;
+    align-items: center;
+    justify-content: center;
+}
+/* [수정] 이름 간격 */
+.couple-names div {
+    display: flex;
+    gap: 7px;
+    align-items: baseline;
+}
+.couple-names small {
+    color: var(--muted);
+    font-size: 13px;
+}
+/* [수정] 호칭 */
+.couple-names strong {
+    font-weight: 600;
+    letter-spacing: 0.07em;
+}
+.couple-names > span {
+    color: var(--rose);
+    font-size: 16px;
+}
+/* 05. 봉투: CSS 종이 접기, 사진은 config.js photos.envelope */
+.envelope-section {
+    padding: 55px 32px 42px;
+}
+/* [수정] 봉투 여백 */
+.envelope {
+    position: relative;
+    width: min(100%,310px);
+    aspect-ratio: 1 / 1.08;
+    margin: 0 auto;
+}
+/* [수정] 봉투 전체 크기 */
+.envelope-back {
+    position: absolute;
+    inset: 31% 0 0;
+    background: #c4b49e;
+    border: 1px solid #aa9980;
+    border-radius: 3px;
+    box-shadow: 2px 7px 15px #71635129;
+}
+/* [수정] 봉투 뒤 */
+.envelope-back::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -42%;
+    height: 43%;
+    background: #d2c2ab;
+    clip-path: polygon(50% 0,100% 100%,0 100%);
+}
+/* [수정] 봉투 열린 뚜껑 */
+.envelope-card {
+    position: absolute;
+    width: 77%;
+    top: 6%;
+    left: 11%;
+    height: 71%;
+    background: #fffaf0;
+    padding: 13px 12px 15px;
+    rotate: -4deg;
+    box-shadow: 1px 3px 10px #55483c33;
+    border: 1px solid #d7ccb7;
+}
+/* [수정] 사진 카드 위치/각도 */
+.envelope-card .script-heading {
+    color: var(--rose);
+    font-size: 23px;
+    margin: 0 0 9px;
+}
+/* [수정] 카드 문구 */
+.envelope-photo {
+    height: calc(100% - 37px);
+    aspect-ratio: 1 / 1;
+}
+/* [수정] 봉투 사진 */
+.envelope-front {
+    position: absolute;
+    inset: 38% 0 0;
+    background: linear-gradient(145deg,#e6d9c0 49.5%,#baa98e 50%,#e4d4ba 50.6%);
+    clip-path: polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);
+    border: 1px solid #c9b89e;
+}
+/* [수정] 봉투 앞면 */
+.envelope-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #eae0ce;
+    clip-path: polygon(50% 45%,100% 100%,0 100%);
+}
+/* [수정] 앞면 접기 */
+.wax-seal {
+    position: absolute;
+    bottom: 16%;
+    left: 50%;
+    translate: -50% 0;
+    width: 41px;
+    height: 41px;
+    display: grid;
+    place-items: center;
+    font: 25px/1 var(--serif);
+    color: #fff4e9;
+    background: #a46f78;
+    border: 2px solid #9c636c;
+    border-radius: 49% 45% 50% 46%;
+    box-shadow: 1px 2px 4px #73555a55,inset 0 0 0 3px #b8848b;
+}
+/* [수정] 왁스 실링 */
+.envelope-caption {
+    margin: 23px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+/* [수정] 봉투 하단 */
+/* 06. 사진 갤러리 */
+
+.gallery-section {
+    padding: 26px 20px 54px;
+    text-align: center;
+    padding-top: 55px !important;
+}
+
+.section-heading {
+    padding: 0 10px 8px;
+}
+/* [수정] 갤러리 타이틀 여백 */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 5px;
+    /* [수정] 2열 → 3열은 repeat(3,minmax(0,1fr)) */
+    max-width: var(--gallery-width);
+    margin: 0 auto;
+    /* [수정] 갤러리 폭 */
+}
+.gallery-item,
+.gallery-placeholder {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #e2d7c8;
+    border: 0;
+    padding: 0;
+}
+/* [수정] 이미지 비율 및 배경 */
+.gallery-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+/* [수정] 사진 표시 방식 */
+.gallery-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #887b69;
+    font-size: 12px;
+    border: 1px dashed #b7a58f;
+}
+/* [수정] 빈 이미지 */
+.gallery-placeholder .plus {
+    font: 26px/1.2 var(--serif);
+}
+/* [수정] 페이지 이동 UI: 기존 편지지/로즈 색상을 사용합니다. */
+.gallery-grid {
+    scroll-margin-top: 18px;
+}
+/* [수정] 페이지 이동 시 위쪽 여백 */
+.gallery-grid:focus {
+    outline: none;
+}
+/* [기능] 페이지 이동으로 목록에 포커스 */
+.gallery-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 22px auto 0;
+    max-width: var(--gallery-width);
+    /* [수정] 페이징 간격과 폭 */
+}
+.gallery-page-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+.gallery-pagination button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--muted);
+    background: transparent;
+    font: 500 16px/1 var(--serif);
+    /* [수정] 버튼 크기·색·테두리·폰트 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gallery-pagination button[aria-current="page"] {
+    color: var(--white);
+    background: var(--rose);
+    border-color: var(--rose);
+    /* [수정] 선택된 페이지 버튼 */
+}
+.gallery-pagination > button {
+    font-size: 23px;
+}
+/* [수정] 이전/다음 화살표 */
+.gallery-page-status {
+    flex-basis: 100%;
+    margin: 3px 0 0;
+    color: var(--muted);
+    font: 12px/1.4 var(--sans);
+}
+/* [수정] 페이지 안내 */
+.gallery-foot {
+    color: var(--muted);
+    margin: 17px 0 0;
+    font-size: 13px;
+}
+/* [수정] 사진 안내 */
+.video-section {
+    background: var(--paper);
+    padding-top: 12px;
+}
+.video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #e0d6c7;
+    overflow: hidden;
+}
+.video-frame iframe,
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+}
+/* 07. 날짜 / 달력 */
+.date-section {
+    border-top: 1px solid #d1c5b4;
+    padding-top: 47px;
+}
+/* [수정] 구분선, 여백 */
+.date-title {
+    font: 500 32px/1.2 var(--serif);
+    margin: 14px 0 4px;
+}
+/* [수정] 달력 날짜 제목 */
+.cal-wrap {
+    margin: 24px auto 18px;
+    max-width: 310px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 5px 16px;
+}
+/* [수정] 달력 폭, 선 */
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    padding: 0 6px 9px;
+    font: 600 14px var(--serif);
+    letter-spacing: 0.1em;
+}
+.calendar {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font: 500 16px var(--serif);
+}
+/* [수정] 날짜 글꼴 */
+.calendar td,
+.calendar th {
+    padding: 6px 0;
+    height: 32px;
+    text-align: center;
+}
+.calendar th {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+.calendar td:first-child,
+.calendar th:first-child {
+    color: var(--rose);
+}
+/* [수정] 일요일 색 */
+.wedding-day {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    background: var(--rose);
+    color: #fff;
+}
+/* [수정] 예식일 강조 원 */
+.countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 18px 0 20px;
+    font-size: 14px;
+    color: var(--muted);
+}
+/* [수정] D-day */
+.countdown strong {
+    font: 600 32px/1.2 var(--serif);
+    color: var(--rose);
+}
+.count-label {
+    font: 600 10px var(--sans);
+    letter-spacing: 0.12em;
+}
+.filled-button,
+.outline-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    /* [수정] 버튼 여백/높이 */
+    border: 1px solid var(--rose);
+    border-radius: 5px;
+    color: var(--rose);
+    background: transparent;
+    font: 500 14px/1.4 var(--sans);
+    text-decoration: none;
+    /* [수정] 버튼 형태/색 */
+}
+.filled-button {
+    color: #fff;
+    background: var(--rose);
+}
+/* [수정] 채움 버튼 */
+/* 08. 장소 / 지도 / 셔틀 교통 */
+.location-section {
+    background: #fffdf8;
+    padding-top: 56px;
+    text-align: center;
+}
+/* [수정] 위치 배경 */
+.location-name {
+    margin: 18px 0 3px;
+    font-size: 20px;
+    font-weight: 600;
+}
+/* [수정] 장소 이름 */
+.address-text {
+    margin: 3px 0;
+}
+.venue-phone {
+    display: inline-block;
+    color: var(--rose);
+    font: 500 14px/1.4 var(--sans);
+    text-decoration: none;
+}
+.map-panel {
+    margin: 25px 0 11px;
+    text-align: right;
+}
+.map-panel iframe {
+    height: 248px;
+    width: 100%;
+    display: block;
+    border: 1px solid #e5ddd0;
+    border-radius: 6px;
+}
+/* [수정] 실제 지도 높이/테두리 */
+.map-large {
+    display: inline-block;
+    margin-top: 8px;
+    font: 500 12px var(--sans);
+    color: var(--rose);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.map-buttons {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px;
+}
+/* [수정] 지도 버튼 배열 */
+.map-buttons a,
+.map-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 7px 2px;
+    text-decoration: none;
+    font: 500 12px/1.4 var(--sans);
+    border: 1px solid #d9cabb;
+    border-radius: 4px;
+    background: var(--paper-light);
+    color: var(--ink);
+}
+/* [수정] 지도 버튼 */
+.transport {
+    margin-top: 32px;
+    text-align: left;
+}
+.shuttle-highlight {
+    background: #f1dfe1;
+    padding: 17px 16px;
+    margin-bottom: 24px;
+    border: 1px solid #d7b0b8;
+    border-radius: 5px;
+}
+/* [수정] 셔틀 강조 카드 */
+.shuttle-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+.shuttle-heading h3 {
+    margin: 0;
+    font: 600 16px var(--korean);
+    color: #774b55;
+}
+.shuttle-frequency {
+    background: #91616a;
+    color: #fff;
+    padding: 3px 7px;
+    border-radius: 99px;
+    font: 500 11px var(--sans);
+}
+/* [수정] 배차 간격 배지 */
+.shuttle-hours {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+.shuttle-hours strong {
+    font: 600 27px/1.2 var(--serif);
+    color: #774b55;
+}
+/* [수정] 운행 시간 */
+.shuttle-stop {
+    margin: 2px 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+.shuttle-note,
+.shuttle-sub {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #705962;
+    line-height: 1.7;
+}
+.transport-group {
+    padding: 18px 0;
+    border-bottom: 1px solid #e4d9cc;
+}
+/* [수정] 교통 항목 간격 */
+.transport-group h3 {
+    font-size: 15px;
+    margin: 0 0 9px;
+    color: var(--rose);
+}
+.transport-group p {
+    font: 400 13px/1.8 var(--sans);
+    margin: 6px 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+/* [수정] 교통 내용 */
+.transport-note {
+    color: var(--muted);
+    margin: 18px 0 0;
+    font: 12px/1.7 var(--sans);
+}
+.transport-note a {
+    display: block;
+    margin-top: 6px;
+    color: var(--rose);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+/* 09. 계좌 / 방명록 */
+.account-section {
+    background: var(--pink-light);
+    position: relative;
+    /* [수정] 계좌 영역 핑크 */
+    background-image: radial-gradient(#9a69791a .5px,transparent .8px);
+    background-size: 6px 6px;
+}
+.account-section::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+    border: 1px solid #ba929aaa;
+    border-radius: 3px;
+}
+/* [수정] 편지 카드 테두리 */
+.account-section .sub {
+    color: #71575d;
+    word-break: keep-all;
+}
+.accounts {
+    text-align: left;
+    margin-top: 26px;
+    display: grid;
+    gap: 9px;
+}
+.accounts details {
+    background: var(--white);
+    border: 1px solid #d6b7ba;
+    border-radius: 7px;
+    padding: 0 14px;
+}
+/* [수정] 계좌 버튼 */
+summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    font: 500 14px/1.4 var(--sans);
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary span {
+    color: var(--rose);
+    font-size: 20px;
+    line-height: 1;
+}
+details[open] summary span {
+    rotate: 45deg;
+}
+/* [기능] 펼친 상태 기호 */
+.account-list {
+    padding: 0 0 12px;
+}
+.account-row {
+    border-top: 1px solid #e7dcd5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 0;
+}
+.account-info {
+    min-width: 0;
+}
+.account-info span,
+.account-info strong {
+    display: block;
+    font: 500 13px/1.6 var(--sans);
+    overflow-wrap: anywhere;
+}
+.account-info span {
+    color: var(--muted);
+}
+.copy-account {
+    flex-shrink: 0;
+    border: 1px solid #d4b3b8;
+    padding: 6px 11px;
+    background: #f5e8e8;
+    color: var(--rose);
+    border-radius: 4px;
+    font: 500 12px var(--sans);
+}
+.guestbook-section {
+    background: var(--paper-light);
+}
+.guest-form {
+    margin: 22px 0 0;
+    display: grid;
+    gap: 7px;
+    text-align: left;
+}
+.guest-form label {
+    font: 500 13px var(--sans);
+    color: var(--muted);
+}
+.guest-form input,
+.guest-form textarea {
+    width: 100%;
+    border: 1px solid #d5c5b6;
+    border-radius: 4px;
+    padding: 11px;
+    background: #fffefa;
+    color: var(--ink);
+    font: 14px/1.6 var(--sans);
+    margin-bottom: 6px;
+}
+.guest-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.demo-note {
+    font: 12px/1.5 var(--sans);
+    color: var(--muted);
+    text-align: center;
+    margin: 3px 0 0;
+}
+.guest-list {
+    display: grid;
+    gap: 9px;
+    text-align: left;
+    margin-top: 20px;
+}
+.entry {
+    background: #f2e9dc;
+    border-radius: 4px;
+    padding: 12px 13px;
+}
+.entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 500 14px var(--sans);
+}
+.entry-header button {
+    border: none;
+    background: none;
+    color: var(--rose);
+    font: 12px var(--sans);
+}
+.entry p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+/* 10. 마지막 사진과 공유 */
+.closing-photo {
+    aspect-ratio: 4 / 5;
+}
+/* [수정] 마지막 사진 비율 */
+.closing-photo figcaption {
+    bottom: auto;
+    top: 0;
+    padding: 26px 20px 48px;
+    background: linear-gradient(#1b1715a0,transparent);
+}
+/* [수정] 문구 위치 */
+.closing-photo figcaption small {
+    font-size: 13px;
+    word-break: keep-all;
+}
+.footer {
+    padding: 41px 30px 32px;
+    text-align: center;
+}
+.footer h2 {
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+/* [수정] 마지막 이름 크기 */
+.footer button {
+    display: flex;
+    width: min(100%,290px);
+    margin: 8px auto;
+}
+.back-top {
+    display: inline-block;
+    font: 12px var(--sans);
+    margin: 18px 0 16px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.footer > small {
+    font: 11px var(--serif);
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+/* [기능] 갤러리 확대: 전체 화면, 닫기, 좌우 이동 */
+.lightbox {
+    position: fixed;
+    padding: 0;
+    border: none;
+    margin: auto;
+    width: min(100vw,820px);
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100dvh;
+    background: #1e1916;
+    color: white;
+    overflow: hidden;
+}
+.lightbox::backdrop {
+    background: #000d;
+}
+.lightbox img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.close-photo,
+.photo-nav {
+    position: absolute;
+    z-index: 3;
+    background: #2b2521ae;
+    color: white;
+    border: 1px solid #ffffff45;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    line-height: 1;
+    text-align: center;
+    font: 30px/1 var(--sans);
+}
+.close-photo {
+    right: 14px;
+    top: 15px;
+}
+.photo-nav {
+    top: 50%;
+    translate: 0 -50%;
+}
+.photo-nav.prev {
+    left: 12px;
+}
+.photo-nav.next {
+    right: 12px;
+}
+#photoIndex {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 3;
+    background: #201a16a0;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: #fff;
+    font: 13px var(--sans);
+}
+.lightbox-open {
+    overflow: hidden;
+}
+#toast {
+    position: fixed;
+    z-index: 20;
+    bottom: 24px;
+    left: 50%;
+    translate: -50% 0;
+    max-width: 90vw;
+    width: max-content;
+    padding: 12px 18px;
+    border-radius: 5px;
+    font: 13px var(--sans);
+    text-align: center;
+    background: #544139;
+    color: white;
+    opacity: 0;
+    pointer-events: none;
+}
+/* [수정] 복사 메시지 색/위치 */
+#toast.show {
+    opacity: 1;
+}
+/* [기능] AOS 로드 실패 / 키보드 사용 / 동작 감소 시 내용 숨기지 않기 */
+[data-aos]:focus-within,
+html:not(.aos-ready) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+}
+@media(prefers-reduced-motion: reduce) {
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        pointer-events: auto !important;
+    }
+}
+/* [수정] 작은 화면/넓은 화면 여백 */
+@media(max-width: 360px) {
+    .section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .cover {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+    .cover-kicker {
+        font-size: 36px;
+    }
+    .shuttle-hours strong {
+        font-size: 24px;
+    }
+    .map-panel iframe {
+        height: 220px;
+    }
+}
+@media(min-width: 600px) {
+    .invitation {
+        margin: 24px auto;
+    }
+}
+/* ===============================================================
+   [수정] 첫 화면: 아이보리 빈티지 양문 입장 연출
+   스크롤 등장은 기존 AOS, 첫 입장 도어만 CSS transition 사용.
+   재생 시간/반복: config.js entrance / 동작: entrance.js
+   =============================================================== */
+.entrance {
+    --door-duration: 1450ms;
+    --door-color: #eee4d5; /* [수정] 문 색상 */
+    --door-trim: #b8a184; /* [수정] 문틀 색상 */
+    --door-shadow: #8b6c503b; /* [수정] 음영 */
+    position: fixed;
+    inset: 0;
+    margin: 0 auto;
+    width: min(100%, var(--page-width));
+    height: 100%;
+    height: 100dvh;
+    z-index: 100;
+    isolation: isolate;
+    overflow: hidden;
+    perspective: 1050px; /* [수정] 3D 깊이 */
+}
+body.entrance-active { overflow: hidden; }
+.entrance-door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(50% + .5px);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(90deg,#ad8f6720,transparent 13%,#fffaf052 50%,transparent 88%,#76533320),
+                radial-gradient(#8d765915 .65px,transparent .8px) 0 0 / 4px 4px,
+                var(--door-color);
+    border: 1px solid var(--door-trim);
+    box-shadow: inset 0 0 24px var(--door-shadow);
+    backface-visibility: hidden;
+    transition: transform var(--door-duration) cubic-bezier(.51,.05,.23,1);
+}
+.entrance-door-left { left: 0; transform-origin: left center; }
+.entrance-door-right { right: 0; transform-origin: right center; }
+.entrance-door-panel {
+    position: relative;
+    width: 77%;
+    height: 83%;
+    border: 1px solid var(--door-trim);
+    border-radius: 80px 80px 6px 6px / 53px 53px 6px 6px;
+    box-shadow: 0 0 0 4px #fff9ecaa, 0 0 0 5px #a68c6c70, inset 0 0 0 4px #cbb99a40, inset 0 0 19px #a58a5a24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 14%;
+}
+.entrance-door-panel::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #ba9d793d;
+    border-radius: inherit;
+}
+.entrance-initial { font: 400 clamp(55px,17vw,85px)/1 var(--script); color: #886c51; } /* [수정] 이니셜 스타일 */
+.entrance-flourish { margin-top: 12px; color: var(--door-trim); font: 26px/1 var(--serif); }
+.entrance-handle {
+    position: absolute;
+    top: 48%;
+    width: 13px;
+    height: 36px;
+    border: 1px solid #96764c;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#8d6a40,#e7d5a9 48%,#b99a64);
+    box-shadow: 1px 2px 5px #76532e5c;
+}
+.entrance-door-left .entrance-handle { right: 9px; }
+.entrance-door-right .entrance-handle { left: 9px; }
+.entrance-caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 18%;
+    text-align: center;
+    color: #765b43;
+    pointer-events: none;
+    transition: opacity 320ms ease;
+}
+.entrance-caption span { display: block; font: 31px/1.25 var(--script); }
+.entrance-caption small { display: block; font: 14px var(--serif); letter-spacing: .16em; margin-top: 4px; }
+.entrance-skip {
+    position: absolute;
+    bottom: max(24px,env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #faf6eeca;
+    border: 1px solid var(--door-trim);
+    color: var(--muted);
+    border-radius: 24px;
+    padding: 9px 17px;
+    font: 12px var(--sans);
+}
+.entrance.is-opening .entrance-door-left { transform: rotateY(-103deg) translateX(-2%); }
+.entrance.is-opening .entrance-door-right { transform: rotateY(103deg) translateX(2%); }
+.entrance.is-opening .entrance-caption { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .entrance { display: none !important; }
+}
+/* [기능] 갤러리 영역만 핀치 줌을 제한합니다.
+   썸네일은 세로 스크롤/좌우 페이지 스와이프 유지. 확대 팝업은 좌우 사진 스와이프만 허용.
+   다른 본문(교통·계좌·글씨 등)의 브라우저 확대 기능은 그대로 유지합니다. */
+.gallery-grid, .gallery-item, .gallery-item img { touch-action: pan-y; }
+.lightbox, #fullPhoto { touch-action: none; }
+.gallery-item img, #fullPhoto { user-select: none; -webkit-user-drag: none; }
+
+/* [수정] 사진 확대 보기 크기 제한: 화면 안에 맞추고 위 :root의 최대 가로/세로 크기를 넘지 않게 함.
+   이미지 전체를 잘림 없이 표시하며 네비게이션과 닫기 버튼은 기존대로 유지. */
+.lightbox #fullPhoto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 32px);
+    height: calc(100% - 110px);
+    max-width: var(--gallery-preview-max-width);
+    max-height: var(--gallery-preview-max-height);
+    object-fit: contain;
+}
+.gallery-item { -webkit-touch-callout: none; }
+/* [기능] 연결용 페이지 상태 문구를 시각적으로 숨겨도 스크린리더는 읽을 수 있습니다. */
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px!important; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* [수정] Google Forms 방명록의 연결 버튼과 삽입 폼 크기 */
+.guest-form-remote { margin-top:22px; }
+.guestbook-link { width:100%; display:flex; align-items:center; justify-content:center; text-decoration:none; margin-top:12px; }
+#guestbookEmbed { border:0; width:100%; height:650px; background:#fff; border-radius:5px; }
