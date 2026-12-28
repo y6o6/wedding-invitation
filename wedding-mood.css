@@ -1,0 +1,328 @@
+/* =============================================================
+   Seokhyun & Jieun · Cherry Red / Olive Green
+   [사용법] 기존 style.css 및 firebase-guestbook.css를 유지한 채
+   index.html의 head에서 이 파일을 가장 마지막 CSS로 연결하세요.
+   또는 아래 코드를 기존 style.css 가장 하단에 붙여넣어도 됩니다.
+
+   [원칙] 사진, 레이아웃, HTML, AOS, 갤러리 및 Firebase 기능 변경 없음.
+   [수정] 아래 팔레트와 개별 색상 항목 위주로 편집하세요.
+   ============================================================= */
+
+/* 01. 전체 팔레트 · 크림 종이, 체리 레드, 올리브 그린 */
+:root {
+    --theme-red: #a32732;       /* 메인 체리 레드 */
+    --theme-red-dark: #80212c;  /* 진한 레드 */
+    --theme-olive: #405039;     /* 올리브 포레스트 */
+    --theme-olive-light: #e9ead7;
+    --theme-cream: #fbf5e7;     /* 전체 편지지 */
+    --theme-cream-light: #fffaf0;
+    --theme-rose-light: #f7e2db;
+    --theme-line: #c9b9a2;
+
+    /* 기존 청첩장의 공통 색상 변수만 덮어씁니다. */
+    --paper: var(--theme-cream);
+    --paper-light: var(--theme-cream-light);
+    --pink: var(--theme-rose-light);
+    --pink-light: var(--theme-rose-light);
+    --rose: var(--theme-red);
+    --ink: #34342b;
+    --muted: #665d51;
+    --line: var(--theme-line);
+    --frame: var(--theme-red);
+    --white: #fffaf1;
+    /* [수정] 한글 본문은 Pretendard, 영문 명조/필기체 변수는 그대로 유지. */
+    --korean: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* 02. 종이 배경 · 외부 PC 배경은 올리브, 모바일은 종이 색상 */
+body {
+    background-color: #303d2b;
+    background-image: radial-gradient(ellipse at 50% 12%, #586449, #303d2b 70%);
+    color: var(--ink);
+}
+.invitation {
+    background-color: var(--paper);
+    box-shadow: 0 9px 50px #17221755;
+}
+.cover,
+.intro,
+.gallery-section,
+.date-section,
+.footer,
+.envelope-section,
+.video-section,
+.location-section,
+.guestbook-section {
+    background-color: var(--paper);
+    /* 은은한 종이 질감. 이미지 리소스 없이 가볍게 처리. */
+    background-image: radial-gradient(#ae93641a .55px, transparent .8px),
+                      radial-gradient(ellipse at 40% 8%, #fffdf78a, transparent 62%);
+    background-size: 5px 5px, 100% 100%;
+}
+.script-heading,
+.display,
+.date-title {
+    color: var(--theme-red);
+}
+
+/* 03. 메인 표지 · 기존 액자 크기와 사진 비율 유지 */
+.cover::before {
+    border-color: var(--theme-red);
+    border-radius: 16px 19px 14px 20px / 20px 15px 19px 15px;
+    box-shadow: inset 0 0 0 2px #fffaf0, inset 0 0 0 3px #a327323d;
+}
+.cover-kicker, .cover h1 {
+    color: var(--theme-red);
+}
+.cover h1 em, .cover-korean em {
+    color: var(--theme-olive);
+}
+.oval-frame {
+    border-color: var(--theme-red);
+    background: var(--theme-cream-light);
+    box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--theme-red), 0 3px 14px #7a212324;
+}
+.oval-frame::before { border-color: #a3273273; }
+.oval-frame::after { border-color: #a3273266; }
+.oval-photo { border-color: var(--theme-red); }
+.frame-flower, .cover-ornament, .flourish { color: var(--theme-red); }
+.cover-ornament span { background-color: var(--theme-red); }
+.cover-meta { color: var(--theme-olive); }
+.cover-venue { color: var(--ink); }
+.cover-welcome { color: var(--muted); }
+
+/* [수정] 손으로 그린 듯한 작은 하트 장식. 사진 및 문구의 위치는 변경하지 않음.
+   숨기려면 두 선택자의 content를 none으로 바꾸세요. */
+.cover-title::before,
+.cover-title::after {
+    content: "♡";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    color: var(--theme-red);
+    font: 400 25px/1 Georgia, serif;
+    top: 28%;
+}
+.cover-title::before { left: 3.5%; rotate: -19deg; }
+.cover-title::after { right: 3.5%; rotate: 17deg; font-size: 30px; }
+@media (max-width: 360px) {
+    .cover-title::before { left: 0; font-size: 21px; }
+    .cover-title::after { right: 0; font-size: 24px; }
+}
+
+/* 04. 초대의 말 · 차분한 올리브 종이 */
+.intro {
+    background-color: var(--theme-olive-light);
+    background-image: radial-gradient(#56633d16 .5px, transparent .8px);
+    background-size: 5px 5px;
+    box-shadow: inset 0 2px 0 #a3273240, inset 0 -2px 0 #a3273240;
+}
+.intro .script-heading { color: var(--theme-olive); }
+.couple-names > span { color: var(--theme-red); }
+.feature-photo figcaption { color: #fffaf0; }
+.feature-photo:not(.closing-photo) figcaption {
+    background: linear-gradient(transparent, #26321ec2);
+}
+.closing-photo figcaption {
+    background: linear-gradient(#26321ec2, transparent);
+}
+.photo-placeholder,
+.gallery-placeholder {
+    color: var(--theme-olive);
+    background: var(--theme-olive-light);
+}
+
+/* 05. Our Moments · 얇은 레드 프레임과 페이지 버튼 */
+.gallery-item {
+    /* outline은 기존 썸네일 크기와 grid의 3열을 변경하지 않습니다. */
+    outline: 1px solid #a3273260;
+    outline-offset: -1px;
+}
+.gallery-item:focus-visible {
+    outline: 2px solid var(--theme-red);
+    outline-offset: 2px;
+}
+.gallery-placeholder { border-color: #a3273266; }
+.gallery-pagination button {
+    border-color: #a3273266;
+    color: var(--theme-red);
+    background: var(--theme-cream-light);
+    border-radius: 4px;
+}
+.gallery-pagination button[aria-current="page"] {
+    background: var(--theme-red);
+    border-color: var(--theme-red);
+    color: var(--theme-cream-light);
+}
+
+/* 06. Save the Date · 손그림 프레임처럼 살짝 불규칙한 선 */
+.date-section { border-top-color: #a3273245; }
+.cal-wrap {
+    position: relative;
+    border-color: var(--theme-red);
+    border-radius: 8px 12px 9px 12px / 11px 7px 12px 8px;
+    background: #fffaf17a;
+    box-shadow: inset 1px 0 0 var(--theme-red),
+                inset -1px 0 0 var(--theme-red),
+                0 0 0 4px var(--paper),
+                0 0 0 5px #a3273260;
+}
+.cal-wrap::before, .cal-wrap::after {
+    content: "♡";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--paper);
+    color: var(--theme-red);
+    padding: 0 8px;
+    pointer-events: none;
+    font: 22px/.85 Georgia, serif;
+}
+.cal-wrap::before { top: -10px; rotate: -6deg; }
+.cal-wrap::after { bottom: -10px; rotate: 6deg; }
+.cal-header, .calendar th { color: var(--theme-olive); }
+.calendar td:first-child, .calendar th:first-child { color: var(--theme-red); }
+.wedding-day {
+    background: var(--theme-red);
+    color: var(--theme-cream-light);
+    border-radius: 45% 52% 48% 50%;
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px #a3273280;
+}
+.countdown strong { color: var(--theme-red); }
+.count-label { color: var(--theme-olive); }
+
+/* 07. 지도·버튼·셔틀 정보
+   셔틀의 기존 위치와 운행 정보는 유지합니다. */
+.filled-button {
+    color: var(--theme-cream-light);
+    background: var(--theme-red);
+    border-color: var(--theme-red);
+    border-radius: 8px 6px 8px 7px;
+}
+.outline-button {
+    color: var(--theme-olive);
+    border-color: var(--theme-olive);
+    background-color: transparent;
+    border-radius: 8px 6px 8px 7px;
+}
+.map-panel iframe {
+    border-color: #a3273255;
+}
+.map-buttons a, .map-buttons button {
+    border-color: #a3273266;
+    background-color: var(--theme-cream-light);
+    color: var(--theme-red-dark);
+}
+.shuttle-highlight {
+    background-color: var(--theme-olive);
+    border-color: var(--theme-olive);
+    color: var(--theme-cream-light);
+    border-radius: 10px 8px 12px 8px;
+    box-shadow: inset 0 0 0 3px var(--theme-olive), inset 0 0 0 4px #fffaf058;
+}
+.shuttle-heading h3, .shuttle-hours strong,
+.shuttle-note, .shuttle-sub, .shuttle-stop { color: var(--theme-cream-light); }
+.shuttle-frequency {
+    background: var(--theme-cream-light);
+    color: var(--theme-olive);
+}
+.transport-group { border-bottom-color: #a3273235; }
+.transport-group h3 { color: var(--theme-red); }
+
+/* 08. 마음 전하실 곳 · 체리 레드 카드 */
+.account-section {
+    background-color: var(--theme-red);
+    background-image: radial-gradient(#fffaf017 .65px, transparent .95px);
+    background-size: 5px 5px;
+    color: var(--theme-cream-light);
+}
+.account-section::before {
+    border-color: #ffefd7a6;
+    border-radius: 9px 12px 10px 7px;
+}
+.account-section .script-heading,
+.account-section h3,
+.account-section .sub,
+.account-section .section-korean { color: var(--theme-cream-light); }
+.accounts details {
+    color: var(--ink);
+    background: var(--theme-cream-light);
+    border-color: #edc1b4;
+}
+.account-row { border-top-color: #d9c6b2; }
+.copy-account {
+    background: var(--theme-rose-light);
+    color: var(--theme-red-dark);
+    border-color: #a3273266;
+}
+
+/* 09. 방명록 · 기존 Firebase 로직 및 작성/더 보기 버튼 유지 */
+.guestbook-section {
+    background-color: var(--theme-cream-light);
+    color: var(--ink);
+}
+.guest-form input,
+.guest-form textarea {
+    background: #fffdf6;
+    border-color: #a3273260;
+    color: var(--ink);
+    /* 모바일 자동 줌 방지를 위해 최소 16px 유지. */
+    font-size: max(16px, 1em);
+}
+.guest-form label { color: var(--theme-olive); }
+.guest-list .entry {
+    background-color: var(--theme-rose-light);
+    border-radius: 8px 7px 9px 6px;
+    box-shadow: inset 3px 0 0 #a3273288;
+}
+.guest-list .entry p {
+    font-family: var(--sans);
+}
+.guest-entry-date, .guest-list-tools, .guest-status { color: var(--muted); }
+.guest-more {
+    border-color: var(--theme-red);
+    color: var(--theme-red);
+    background: var(--theme-cream-light);
+}
+.guest-status.is-error { color: var(--theme-red-dark); }
+
+/* 10. 마지막 감사 인사 · 레트로 체크 장식(기존 여백 안에 표시)
+   체크 무늬를 없애려면 아래 background-image / size / position / repeat를 삭제. */
+.footer {
+    background-color: var(--theme-olive-light);
+    background-image:
+      repeating-linear-gradient(90deg, var(--theme-red) 0 12px, var(--theme-cream) 12px 24px),
+      repeating-linear-gradient(90deg, var(--theme-cream) 0 12px, var(--theme-red) 12px 24px),
+      radial-gradient(#56633d18 .55px, transparent .8px);
+    background-size: 100% 9px, 100% 9px, 5px 5px;
+    background-position: 0 0, 0 9px, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+}
+.footer h2 { color: var(--theme-olive); }
+.footer h2 em { color: var(--theme-red); }
+#toast { background: var(--theme-olive); color: var(--theme-cream-light); }
+
+/* 11. 양문 입장 연출 · 애니메이션/회전/열리는 시간 그대로, 색상만 변경 */
+.entrance {
+    --door-color: #f8efdd;
+    --door-trim: var(--theme-red);
+    --door-shadow: #80212c24;
+}
+.entrance-door {
+    background: linear-gradient(90deg, #a3273212, transparent 16%, #fffaf070 49%, transparent 86%, #a3273224),
+                radial-gradient(#a3273213 .65px, transparent .8px) 0 0 / 5px 5px,
+                var(--door-color);
+}
+.entrance-door-panel {
+    box-shadow: 0 0 0 4px #fffaf1, 0 0 0 5px #a3273270, inset 0 0 0 4px #a3273212;
+}
+.entrance-door-panel::before { border-color: #a327324d; }
+.entrance-flourish { color: var(--theme-red); }
+.entrance-caption { color: var(--theme-red); }
+.entrance-caption small { color: var(--theme-olive); }
+.entrance-skip { background-color: var(--theme-cream-light); color: var(--theme-olive); }
+.entrance-handle { border-color: #80212c; background: linear-gradient(90deg, #80212c, #d38b7c 48%, #a32732); }
+
+/* 이전에 요청했던 이니셜 숨김 유지 (HTML/JS의 ID는 삭제하지 않음). */
+.entrance-initial { display: none; }
