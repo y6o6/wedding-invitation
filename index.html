@@ -8,7 +8,9 @@
     AOS_SETTINGS 참고. 태그를 옮길 때는 여는 태그와 닫는 태그를 함께 옮기세요. -->
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover">
         <!-- [수정] 모바일 브라우저 상단 색상과 검색·공유 설명. -->
         <meta name="theme-color" content="#f3eee5">
         <meta name="description" content="유석현과 송지은의 결혼식에 초대합니다.">
@@ -39,6 +41,8 @@
             href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Serif+KR:wght@400;500;600&display=swap"
             rel="stylesheet">
         <link rel="stylesheet" href="style.css">
+        <!-- [수정] 방명록 전용 디자인은 아래 CSS 파일에서 변경. 기존 style.css는 유지. -->
+        <link rel="stylesheet" href="firebase-guestbook.css">
         <!-- 이름, 날짜, 장소, 사진, 계좌번호는 config.js에서 수정하세요. -->
         <script defer="defer" src="config.js"></script>
         <!-- [기능] 입장 연출은 AOS와 별도로 실행하여 CDN 지연에 의존하지 않습니다. -->
@@ -46,6 +50,8 @@
         <!-- [AOS] 외부 라이브러리: script.js보다 먼저 불러옵니다. -->
         <script defer="defer" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
         <script defer="defer" src="script.js"></script>
+        <!-- [기능] Firebase 방명록 연결. 일반 스크립트와 분리되어 다른 기능에는 영향을 주지 않습니다. -->
+        <script type="module" src="firebase-guestbook.js"></script>
     </head>
     <body>
         <!-- [수정] 첫 입장: 양쪽 빈티지 도어. 색상/장식은 style.css 하단, 시간/재생은 config.js entrance. -->
@@ -373,7 +379,7 @@
                 </div>
             </section>
 
-            <!-- 08. 방명록: config.js guestbook에서 Google Forms 연동 / 이 기기 전용 샘플 / 숨김 선택. -->
+            <!-- 08. 방명록: config.js의 guestbook에서 Firebase 연결 / 표시 개수 등을 변경. -->
             <section class="section guestbook-section" id="guestbook">
                 <!-- [수정] 방명록 제목과 안내 문구. -->
                 <div data-aos="fade-up">
@@ -395,10 +401,19 @@
                         required="required"
                         rows="4"
                         placeholder="축하의 마음을 전해 주세요"></textarea>
-                    <button type="submit" class="filled-button">축하 메시지 남기기</button>
-                    <p class="demo-note">샘플 방명록: 이 기기에만 저장됩니다.</p>
+                    <!-- [수정] 작성 버튼 및 공개 안내 문구. 연결 완료 전에는 버튼을 비활성화합니다. -->
+                    <button type="submit" class="filled-button" id="guestSubmit" disabled>축하 메시지 남기기</button>
+                    <p id="guestPrivacy" class="demo-note">남겨주신 이름과 메시지는 청첩장을 보는 모든 분께 공개됩니다. 연락처 등 개인정보는 적지 말아 주세요.</p>
+                    <p id="guestSubmitStatus" class="guest-status" role="status" aria-live="polite">방명록을 연결하는 중입니다.</p>
                 </form>
+                <!-- [수정] 방명록 목록과 새로고침 / 더 보기 버튼 문구 -->
+                <div id="guestListTools" class="guest-list-tools" hidden>
+                    <span>축하 메시지</span>
+                    <button type="button" id="guestRefresh" class="guest-refresh">새로고침 ↻</button>
+                </div>
                 <div id="guestEntries" aria-live="polite" class="guest-list"></div>
+                <p id="guestListStatus" class="guest-status" role="status" aria-live="polite" hidden></p>
+                <button type="button" id="guestMore" class="guest-more" hidden>축하 메시지 더 보기</button>
                 <!-- [수정] 구글폼 모드 안내 및 연결 버튼. 폼 링크는 config.js guestbook.formUrl에서 변경. -->
                 <div class="guest-form-remote" id="guestbookRemote" hidden>
                     <p class="sub" id="guestbookRemoteStatus">방명록을 준비 중입니다.</p>
