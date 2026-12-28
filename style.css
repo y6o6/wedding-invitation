@@ -1248,6 +1248,13 @@ body.entrance-active { overflow: hidden; }
     border-radius: inherit;
 }
 .entrance-initial { font: 400 clamp(55px,17vw,85px)/1 var(--script); color: #886c51; } /* [수정] 이니셜 스타일 */
+
+
+.entrance-initial,
+.entrance-flourish {
+    display: none;
+}
+
 .entrance-flourish { margin-top: 12px; color: var(--door-trim); font: 26px/1 var(--serif); }
 .entrance-handle {
     position: absolute;
@@ -1316,3 +1323,21 @@ body.entrance-active { overflow: hidden; }
 .guest-form-remote { margin-top:22px; }
 .guestbook-link { width:100%; display:flex; align-items:center; justify-content:center; text-decoration:none; margin-top:12px; }
 #guestbookEmbed { border:0; width:100%; height:650px; background:#fff; border-radius:5px; }
+
+
+
+/* 아이폰 방명록 입력 시 자동 확대 방지 */
+.guest-form input,
+.guest-form textarea {
+    font-size: 16px;
+}
+
+
+/* 모바일 입력창 자동 확대 방지 */
+@media screen and (max-width: 768px) {
+    .guest-form input,
+    .guest-form textarea {
+        font-size: 16px;
+    }
+}
+
