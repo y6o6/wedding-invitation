@@ -151,22 +151,42 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, UI.countdownUpdate);
 
-// 3. 실제 지도 및 길찾기 링크: config.js의 장소/주소/검색어에서 자동 생성
-const query = W.event.mapQuery || W.event.venue + " " + W.event.address;
+// 3. 실제 지도 및 길찾기 링크
+
+// [수정] 지도에서 검색할 예식장 이름
+const query = "파티웨딩유";
 const encodedQuery = encodeURIComponent(query);
+
+// 예식장 기본 정보
 setText("#venueName", W.event.venue);
 setText("#venueAddress", W.event.address);
 setText("#venuePhone", W.event.phone);
+
 $("#venuePhone").href = "tel:" + W.event.phone.replace(/[^0-9+]/g, "");
 $("#venuePhone").hidden = !W.event.phone;
+
 setText("#venueRoom", W.event.room || "");
 $("#venueRoom").hidden = !W.event.room;
+
+// 청첩장 내부 구글 지도
 $("#venueMap").title = W.event.venue + " 지도";
-// Google Maps의 지도 삽입 URL. 지도는 인터넷 연결이 필요합니다.
-$("#venueMap").src = "https://maps.google.com/maps?hl=ko&q=" + encodedQuery + "&z=" + UI.mapZoom + "&output=embed";
-$("#googleMap").href = "https://www.google.com/maps/search/?api=1&query=" + encodedQuery;
-$("#naverMap").href = "https://map.naver.com/p/search/" + encodedQuery;
-$("#kakaoMap").href = "https://map.kakao.com/?q=" + encodedQuery;
+$("#venueMap").src =
+  "https://maps.google.com/maps?hl=ko&q=" +
+  encodedQuery + "&z=" + UI.mapZoom + "&output=embed";
+
+// 구글 지도 검색
+$("#googleMap").href =
+  "https://www.google.com/maps/search/?api=1&query=" + encodedQuery;
+
+// 네이버 지도 검색
+$("#naverMap").href =
+  "https://map.naver.com/p/search/" + encodedQuery;
+
+// 카카오맵 검색
+$("#kakaoMap").href =
+  "https://map.kakao.com/link/search/" + encodedQuery;
+
+// 예식장 공식 교통 안내
 $("#officialDirections").href = W.event.directionsUrl;
 
 // [수정] 셔틀버스 정보는 config.js의 shuttle 객체에서 수정하면 자동 반영됩니다.
