@@ -33,12 +33,17 @@
     /* [수정] 전체 갤러리 폭 */
     --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
     /* [수정] 영문 명조 */
+    /* 영문 명조체 */
+    --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+    
+    /* 영문 필기체 */
     --script: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
-    /* [수정] 손글씨 영문 */
-    --korean: "Noto Serif KR", "Batang", "Apple SD Gothic Neo", serif;
-    /* [수정] 한글 명조 */
+    
+    /* 한글 본문 */
+    --korean: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    
+    /* 버튼 및 안내 문구 */
     --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    /* [수정] 조작 버튼 글꼴 */
 }
 * {
     box-sizing: border-box;
@@ -1341,3 +1346,11 @@ body.entrance-active { overflow: hidden; }
     }
 }
 
+
+
+.guest-list .entry p {
+    font-family: "Pretendard", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+}
