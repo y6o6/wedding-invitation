@@ -108,11 +108,22 @@ window.WEDDING = {
     durationMs: 1450,     // 문이 열리는 시간
   },
 
-  // [수정] 방명록 저장 방식: 외부 서버를 직접 구매할 필요 없이 Google Forms 이용 가능.
+  // [수정] 방명록: Firebase Cloud Firestore에 저장하고 모든 하객에게 공개합니다.
   guestbook: {
-    mode: "demo",         // "demo": 기기에서만 저장하는 테스트, "google-form": 실제 응답 수집, "hidden": 숨김
-    formUrl: "",          // Google Forms의 응답자 링크(https://forms.gle/... 또는 https://docs.google.com/forms/d/e/.../viewform)
-    embed: false,         // true: 청첩장 안에 설문 표시 (docs.google.com의 전체 응답 링크 필요). false: 버튼으로 이동
+    mode: "firebase",     // "firebase": 공유 방명록 / "demo": 이 기기만 저장 / "google-form": 비공개 응답 수집 / "hidden": 숨김
+    pageSize: 5,          // [수정] 한 번에 보여줄 메시지 수 (1~9, Firestore 규칙의 limit 10과 함께 사용)
+    formUrl: "",          // Google Forms 모드에서만 사용
+    embed: false,        // Google Forms 모드에서만 사용
+    // [수정] Firebase 프로젝트를 바꿀 때만 아래 웹 앱 구성 정보를 교체하세요.
+    // 웹 앱 설정 정보이며 관리자용 비밀키/서비스 계정 키를 여기에 넣으면 안 됩니다.
+    firebaseConfig: {
+      apiKey: "AIzaSyCULJkqbR7oHQYWCuMpq_GQ1-wR-lBXHuk",
+      authDomain: "seokhyun-jieun-wedding.firebaseapp.com",
+      projectId: "seokhyun-jieun-wedding",
+      storageBucket: "seokhyun-jieun-wedding.firebasestorage.app",
+      messagingSenderId: "776441855498",
+      appId: "1:776441855498:web:43719ab11a0221888f29f3"
+    },
   },
 
   // 6) 인사말: 배열의 줄마다 줄바꿈됩니다. ""는 빈 줄입니다.

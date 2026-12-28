@@ -1,0 +1,51 @@
+/* Firebase 방명록 전용 스타일. 기존 style.css는 수정하지 않아도 됩니다. */
+/* [수정] 작성/조회 상태 문구 색상, 크기, 여백 */
+.guest-status {
+  font: 12px/1.65 var(--sans, sans-serif);
+  color: var(--muted, #72675f);
+  margin: 6px 0 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.guest-status.is-error { color: #9e4a4a; }
+/* [수정] 목록 위 제목과 새로고침 버튼 디자인 */
+.guest-list-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--muted, #72675f);
+  font: 500 13px/1.5 var(--sans, sans-serif);
+}
+.guest-refresh {
+  border: 0;
+  padding: 8px 0 8px 8px;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+  font: inherit;
+}
+.guest-list-tools + .guest-list { margin-top: 7px; }
+/* [수정] 작성일의 크기와 색상, 긴 이름의 줄바꿈 */
+.guest-entry-date {
+  color: var(--muted, #72675f);
+  font: 11px/1.5 var(--sans, sans-serif);
+  white-space: nowrap;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+.guest-list .entry-header strong { overflow-wrap: anywhere; min-width: 0; }
+/* [수정] 더 보기 버튼 디자인 */
+.guest-more {
+  margin-top: 14px;
+  border: 1px solid #d5c5b6;
+  border-radius: 4px;
+  padding: 11px 16px;
+  width: 100%;
+  color: var(--ink, #493d35);
+  background: transparent;
+  font: 13px/1.5 var(--sans, sans-serif);
+}
+.guest-more:disabled, .guest-refresh:disabled { opacity: .45; cursor: default; }

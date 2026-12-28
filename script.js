@@ -488,47 +488,56 @@ function renderAccounts(container, accounts) {
 renderAccounts($("#groomAccounts"), W.groom.accounts);
 renderAccounts($("#brideAccounts"), W.bride.accounts);
 
-// 8. 방명록: demo 모드는 이 기기의 localStorage에만 저장합니다.
-// [기능] 실제 수집용 Google Forms 모드는 아래 configureGuestbook 참고.
-// 주의: 저장소 이름을 바꾸면 기존 기기에 저장된 메시지가 보이지 않을 수 있습니다.
-const guestKey = "seokhyun-jieun-wedding-guestbook-demo-v1";
-let guests = [];
-try {
-  const saved = JSON.parse(localStorage.getItem(guestKey) || "[]");
-  if (Array.isArray(saved)) guests = saved.filter(g => typeof g.name === "string" && typeof g.note === "string");
-} catch (_) {}
-function persist() {
-  try { localStorage.setItem(guestKey, JSON.stringify(guests)); return true; }
-  catch (_) { return false; }
-}
-function renderGuests() {
-  const list = $("#guestEntries");
-  list.replaceChildren();
-  guests.forEach((guest, index) => {
-    const article = document.createElement("article"); article.className = "entry";
-    const header = document.createElement("div"); header.className = "entry-header";
-    const name = document.createElement("strong"); name.textContent = guest.name;
-    // [수정] 방명록 삭제 버튼과 삭제 확인 문구.
-    const button = document.createElement("button"); button.type = "button"; button.textContent = "삭제";
-    button.addEventListener("click", () => {
-      if (confirm("이 기기에 저장된 메시지를 삭제할까요?")) { guests.splice(index, 1); persist(); renderGuests(); }
+// 8. 방명록: Firebase 모드에서는 별도 firebase-guestbook.js가 저장/조회합니다.
+// [기능] 기존 localStorage 샘플 이벤트가 Firebase와 중복 실행되지 않도록 분리.
+// [수정] 방명록 저장 방식을 변경하려면 config.js의 guestbook.mode를 변경하세요.
+if (W.guestbook?.mode === "firebase") {
+  // 연결 실패/로딩 중에도 폼이 브라우저에서 기본 제출되어 페이지를 새로고침하지 않게 합니다.
+  $("#guestForm").addEventListener("submit", event => event.preventDefault());
+} else if (!W.guestbook?.mode || W.guestbook.mode === "demo") {
+  $("#guestSubmit").disabled = false;
+  $("#guestPrivacy").textContent = "샘플 방명록: 이 기기에만 저장됩니다.";
+  $("#guestSubmitStatus").hidden = true;
+  const guestKey = "seokhyun-jieun-wedding-guestbook-demo-v1";
+  let guests = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(guestKey) || "[]");
+    if (Array.isArray(saved)) guests = saved.filter(g => typeof g.name === "string" && typeof g.note === "string");
+  } catch (_) {}
+  function persist() {
+    try { localStorage.setItem(guestKey, JSON.stringify(guests)); return true; }
+    catch (_) { return false; }
+  }
+  function renderGuests() {
+    const list = $("#guestEntries");
+    list.replaceChildren();
+    guests.forEach((guest, index) => {
+      const article = document.createElement("article"); article.className = "entry";
+      const header = document.createElement("div"); header.className = "entry-header";
+      const name = document.createElement("strong"); name.textContent = guest.name;
+      // [수정] 방명록 삭제 버튼과 삭제 확인 문구.
+      const button = document.createElement("button"); button.type = "button"; button.textContent = "삭제";
+      button.addEventListener("click", () => {
+        if (confirm("이 기기에 저장된 메시지를 삭제할까요?")) { guests.splice(index, 1); persist(); renderGuests(); }
+      });
+      header.append(name, button);
+      const message = document.createElement("p"); message.textContent = guest.note;
+      article.append(header, message); list.append(article);
     });
-    header.append(name, button);
-    const message = document.createElement("p"); message.textContent = guest.note;
-    article.append(header, message); list.append(article);
+  }
+  renderGuests();
+  $("#guestForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = $("#guestName").value.trim(), note = $("#guestNote").value.trim();
+    // [수정] 필수 입력 안내 및 기록 저장 결과 문구.
+    if (!name || !note) { notify("이름과 메시지를 입력해 주세요."); return; }
+    guests.unshift({ name, note });
+    const saved = persist();
+    renderGuests(); event.currentTarget.reset();
+    notify(saved ? "이 기기에 메시지를 저장했어요." : "메시지를 표시했지만 이 기기에 저장할 수 없습니다.");
   });
 }
-renderGuests();
-$("#guestForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const name = $("#guestName").value.trim(), note = $("#guestNote").value.trim();
-  // [수정] 필수 입력 안내 및 기록 저장 결과 문구.
-  if (!name || !note) { notify("이름과 메시지를 입력해 주세요."); return; }
-  guests.unshift({ name, note });
-  const saved = persist();
-  renderGuests(); event.currentTarget.reset();
-  notify(saved ? "이 기기에 메시지를 저장했어요." : "메시지를 표시했지만 이 기기에 저장할 수 없습니다.");
-});
+
 // [기능] Google Forms 링크를 연결하면 기존 로컬 저장 양식을 자동으로 숨깁니다.
 // 수집한 응답은 Forms/Google Sheets에서 확인하며 다른 하객에게 공개하지 않습니다.
 function configureGuestbook() {
