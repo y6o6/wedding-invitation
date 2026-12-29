@@ -96,8 +96,8 @@ const pad = value => String(value).padStart(2, "0");
 // [수정] 날짜와 시간의 표시 형식. 실제 예식 날짜는 config.js에서 변경.
 const koDateTime = year + "년 " + month + "월 " + day + "일 " + koWeekday + " " + period + " " + hour12 + "시 " + pad(minute) + "분";
 const enDate = enMonth + " " + day + ", " + year;
-setText("#coverDate", enDate.toUpperCase());
-setText("#coverTime", enWeekday + " · " + hour12 + ":" + pad(minute) + (hour < 12 ? " AM" : " PM"));
+setText("#coverDate", year + "년 " + month + "월 " + day + "일");
+setText("#coverTime", period + " " + hour12 + ":" + pad(minute) + "분");
 // setText("#coverPhotoDate", pad(day) + "." + pad(month) + "." + String(year).slice(-2));
 setText("#coverPhotoDate", String(year) + "." + pad(month) + "." + pad(day));
 setText("#dateTitle", enDate);
