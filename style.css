@@ -285,8 +285,9 @@ img {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font: 600 15px/1.45 var(--serif);
+    font: 300 13px/1.45 var(--serif);
     letter-spacing: 0.09em;
+    font-family: var(--sans);
 }
 /* [수정] 날짜/시간 */
 .cover-venue {
